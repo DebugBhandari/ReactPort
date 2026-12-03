@@ -48,16 +48,6 @@ export const Cvpage = () => {
               </div>
             ))}
           </section>
-          <section className="resume-panel">
-            <h3>Education</h3>
-            {data.education.map((school) => (
-              <article className="education-item" key={`${school.organization}-${school.graduation}`}>
-                <h4>{school.organization}</h4>
-                <p>{school.title}</p>
-                <small>{school.address} · {school.graduation}</small>
-              </article>
-            ))}
-          </section>
           <section className="resume-panel languages-panel">
             <h3>Languages</h3>
             {data.languages.map((language) => (
@@ -66,6 +56,22 @@ export const Cvpage = () => {
           </section>
         </aside>
       </div>
+      <section className="education-section" aria-labelledby="education-heading">
+        <div className="education-heading">
+          <p className="eyebrow">Education</p>
+          <h3 id="education-heading">A foundation in technology, cloud, and product development.</h3>
+        </div>
+        <div className="education-grid">
+          {data.education.map((school) => (
+            <article className="education-card" key={`${school.organization}-${school.graduation}`}>
+              <span>{school.graduation}</span>
+              <h4>{school.organization}</h4>
+              <p>{school.title}</p>
+              <small>{school.address}</small>
+            </article>
+          ))}
+        </div>
+      </section>
     </section>
   );
 };

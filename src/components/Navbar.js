@@ -6,7 +6,7 @@ export const NavBar = () => {
   return (
     <header className="portfolio-nav">
       <a className="portfolio-brand" href="#landing" aria-label="Deepak Bhandari home">
-        <img src={logo} alt="Deepak Bhandari logo" />
+        <span className="logo-mark" style={{ "--logo-image": `url(${logo})` }} aria-hidden="true" />
         <span>Deepak Bhandari</span>
       </a>
       <nav aria-label="Primary navigation">

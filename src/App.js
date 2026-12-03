@@ -6,7 +6,7 @@ import { data } from "./assets/data.js";
 import { Landing } from "./components/Landing";
 import { Cvpage } from "./components/Cvpage";
 import { Contact } from "./components/Contact";
-import { BackgroundTicTacToe } from "./components/BackgroundTicTacToe";
+import { BackgroundBlobs } from "./components/BackgroundBlobs";
 
 export const JsonContext = React.createContext({});
 
@@ -44,7 +44,7 @@ function App() {
   return (
     <div className="App" ref={appRef}>
       <div className="cursor-blob" aria-hidden="true" />
-      <BackgroundTicTacToe />
+      <BackgroundBlobs />
       <JsonContext.Provider value={data}>
         <NavBar />
         <main className="app-body">
