@@ -1,18 +1,82 @@
 import React, { useEffect, useRef } from "react";
 
 const initialBlobs = [
-  { x: 0.16, y: 0.2, vx: 0.42, vy: 0.3, size: 210, hue: "mint" },
-  { x: 0.8, y: 0.18, vx: -0.32, vy: 0.45, size: 165, hue: "blue" },
-  { x: 0.78, y: 0.75, vx: -0.4, vy: -0.28, size: 235, hue: "violet" },
-  { x: 0.18, y: 0.77, vx: 0.35, vy: -0.36, size: 145, hue: "teal" }
+  { x: 0.16, y: 0.2, vx: 0.58, vy: 0.34, size: 190, hue: "mint" },
+  { x: 0.8, y: 0.18, vx: -0.44, vy: 0.5, size: 150, hue: "blue" },
+  { x: 0.78, y: 0.75, vx: -0.48, vy: -0.36, size: 210, hue: "violet" },
+  { x: 0.18, y: 0.77, vx: 0.4, vy: -0.44, size: 130, hue: "teal" }
 ];
+
+const constrainToViewport = (blob, width, height) => {
+  const radius = blob.size / 2;
+
+  if (blob.x - radius < 0) {
+    blob.x = radius;
+    blob.vx = Math.abs(blob.vx);
+  }
+  if (blob.x + radius > width) {
+    blob.x = width - radius;
+    blob.vx = -Math.abs(blob.vx);
+  }
+  if (blob.y - radius < 0) {
+    blob.y = radius;
+    blob.vy = Math.abs(blob.vy);
+  }
+  if (blob.y + radius > height) {
+    blob.y = height - radius;
+    blob.vy = -Math.abs(blob.vy);
+  }
+};
+
+const resolveBlobCollision = (first, second) => {
+  const deltaX = second.x - first.x;
+  const deltaY = second.y - first.y;
+  const distance = Math.max(Math.hypot(deltaX, deltaY), 0.001);
+  const minimumDistance = first.size / 2 + second.size / 2;
+
+  if (distance >= minimumDistance) return;
+
+  const normalX = deltaX / distance;
+  const normalY = deltaY / distance;
+  const overlap = minimumDistance - distance;
+  const firstMass = first.size * first.size;
+  const secondMass = second.size * second.size;
+  const combinedMass = firstMass + secondMass;
+
+  first.x -= normalX * overlap * (secondMass / combinedMass);
+  first.y -= normalY * overlap * (secondMass / combinedMass);
+  second.x += normalX * overlap * (firstMass / combinedMass);
+  second.y += normalY * overlap * (firstMass / combinedMass);
+
+  const relativeVelocityX = second.vx - first.vx;
+  const relativeVelocityY = second.vy - first.vy;
+  const velocityAlongNormal = relativeVelocityX * normalX + relativeVelocityY * normalY;
+
+  if (velocityAlongNormal >= 0) return;
+
+  const restitution = 0.96;
+  const impulse = (-(1 + restitution) * velocityAlongNormal) / (1 / firstMass + 1 / secondMass);
+  const impulseX = impulse * normalX;
+  const impulseY = impulse * normalY;
+
+  first.vx -= impulseX / firstMass;
+  first.vy -= impulseY / firstMass;
+  second.vx += impulseX / secondMass;
+  second.vy += impulseY / secondMass;
+};
 
 export const BackgroundBlobs = () => {
   const blobRefs = useRef([]);
 
   useEffect(() => {
-    const blobs = initialBlobs.map((blob) => ({ ...blob }));
-    const cursor = { x: window.innerWidth / 2, y: window.innerHeight / 3 };
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const blobs = initialBlobs.map((blob) => ({
+      ...blob,
+      x: blob.x * width,
+      y: blob.y * height
+    }));
+    const cursor = { x: width / 2, y: height / 3 };
     let frameId;
     let previousTime = performance.now();
 
@@ -22,40 +86,49 @@ export const BackgroundBlobs = () => {
     };
 
     const animate = (time) => {
-      const elapsed = Math.min((time - previousTime) / 16.67, 2);
+      const elapsed = Math.min((time - previousTime) / 16.67, 1.5);
       previousTime = time;
-      const width = window.innerWidth;
-      const height = window.innerHeight;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const cursorRadius = viewportWidth <= 640
+        ? Math.min(viewportWidth * 0.17, 72)
+        : Math.min(viewportWidth * 0.09, 120);
 
-      blobs.forEach((blob, index) => {
-        const positionX = blob.x * width;
-        const positionY = blob.y * height;
-        const deltaX = positionX - cursor.x;
-        const deltaY = positionY - cursor.y;
-        const distance = Math.max(Math.hypot(deltaX, deltaY), 1);
-        const collisionDistance = blob.size * 0.5 + 145;
+      blobs.forEach((blob) => {
+        const deltaX = blob.x - cursor.x;
+        const deltaY = blob.y - cursor.y;
+        const distance = Math.max(Math.hypot(deltaX, deltaY), 0.001);
+        const collisionDistance = blob.size / 2 + cursorRadius;
 
         if (distance < collisionDistance) {
-          const force = (1 - distance / collisionDistance) * 1.8;
-          blob.vx += (deltaX / distance) * force;
-          blob.vy += (deltaY / distance) * force;
+          const normalX = deltaX / distance;
+          const normalY = deltaY / distance;
+          const overlap = collisionDistance - distance;
+          blob.x += normalX * overlap;
+          blob.y += normalY * overlap;
+          blob.vx += normalX * (0.8 + overlap * 0.018);
+          blob.vy += normalY * (0.8 + overlap * 0.018);
         }
 
-        blob.vx *= 0.993;
-        blob.vy *= 0.993;
-        blob.x += (blob.vx * elapsed) / width;
-        blob.y += (blob.vy * elapsed) / height;
+        blob.x += blob.vx * elapsed;
+        blob.y += blob.vy * elapsed;
+        blob.vx *= 0.998;
+        blob.vy *= 0.998;
+        constrainToViewport(blob, viewportWidth, viewportHeight);
+      });
 
-        const edgeX = blob.size / width;
-        const edgeY = blob.size / height;
-        if (blob.x < edgeX) { blob.x = edgeX; blob.vx = Math.abs(blob.vx); }
-        if (blob.x > 1 - edgeX) { blob.x = 1 - edgeX; blob.vx = -Math.abs(blob.vx); }
-        if (blob.y < edgeY) { blob.y = edgeY; blob.vy = Math.abs(blob.vy); }
-        if (blob.y > 1 - edgeY) { blob.y = 1 - edgeY; blob.vy = -Math.abs(blob.vy); }
+      for (let firstIndex = 0; firstIndex < blobs.length; firstIndex += 1) {
+        for (let secondIndex = firstIndex + 1; secondIndex < blobs.length; secondIndex += 1) {
+          resolveBlobCollision(blobs[firstIndex], blobs[secondIndex]);
+          constrainToViewport(blobs[firstIndex], viewportWidth, viewportHeight);
+          constrainToViewport(blobs[secondIndex], viewportWidth, viewportHeight);
+        }
+      }
 
+      blobs.forEach((blob, index) => {
         const element = blobRefs.current[index];
         if (element) {
-          element.style.transform = `translate3d(${blob.x * width}px, ${blob.y * height}px, 0) translate(-50%, -50%)`;
+          element.style.transform = `translate3d(${blob.x}px, ${blob.y}px, 0) translate(-50%, -50%)`;
         }
       });
 

@@ -10,21 +10,22 @@ export const data = {
       "Next.js",
       "Typescript",
       "Redux",
-      "Redux-saga",
-      "Redux-thunk",
+      "Zustand",
       "Angular",
       "CSS",
       "SASS",
       "Tailwind",
       "Bootstrap",
+      "mui",
       "Styled Components",
+      "figma",
+      "nx",
     ],
     [
       "Node",
       "Express",
       "Java",
       "Springboot",
-      "REST",
       "Oauth",
       "AWS API Gateway",
       "Python",
@@ -107,7 +108,7 @@ export const data = {
     {
       title: "NepalTrex.com",
       description:
-        "Trekking and airBnB type stay and guide booking portal for Nepal.",
+        "Trekking and airBnB type stay and guide booking portal for Nepal and trekking in Himalayas. Gamyfying using trek attempts and completions.",
       tools: "nextjs, zustand, postgres, codex",
       imageUrl: "nepaltrex",
       gitRepo: "",
@@ -117,7 +118,7 @@ export const data = {
     {
       title: "Freesume.eu",
       description:
-        "A drag-and-drop résumé builder that extracts and reuses information from existing résumés with Docling and Ollama.",
+        "A drag-and-drop résumé builder that extracts and reuses information from existing résumés with Docling and Ollama. All data stored locally in the browser using zustand, ensuring privacy and security.",
       tools: "Next.js, Docling, Ollama, Qwen 3.5 3B, Zustand, Codex",
       imageUrl: "freesume",
       gitRepo: "",
@@ -127,7 +128,7 @@ export const data = {
     {
       title: "JobdLink",
       description:
-        "Developed a job application tracking platform designed to help jobseekers manage and monitor their job application journey.",
+        "Developed a job application tracking platform designed to help jobseekers manage and monitor their job application journey. ",
       tools:
         "React, Express, Zustand, materialUI, Oauth2, Mysql, CI/CD, Docker",
       imageUrl: "jobdlink",
