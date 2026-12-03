@@ -34,9 +34,11 @@ export const Landing = () => {
             <li><strong>Email</strong><a href={`mailto:${data.email}`}>{data.email}</a></li>
           </ul>
         </div>
-        <aside className="hero-profile">
-          <div className="profile-image-wrap">
+        <aside className="hero-profile" tabIndex="0">
+          <div className="profile-image-wrap" title="Hover to bring the portrait forward">
             <img src={PP} alt={`Portrait of ${data.name}`} className="pp" />
+            <span className="profile-light-sweep" aria-hidden="true" />
+            <span className="profile-pose-label" aria-hidden="true">Hello</span>
           </div>
           <p className="profile-label">{data.name}</p>
           <p className="profile-role">Associate Software Engineer</p>
