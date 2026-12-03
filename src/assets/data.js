@@ -72,8 +72,49 @@ export const data = {
       address: "Chitwan, Nepal"
     }
   ],
+  experience: [
+    {
+      organization: "Ritchie Bros Finland Oy",
+      position: "Associate Software Engineer",
+      duration: "03/25 - 09/2026",
+      description: "Built checkout and payment flows (React, Next.js, TypeScript, Stripe) powering transactions for 100K+ buyers on the world's largest industrial equipment marketplace."
+    },
+    {
+      organization: "Outback Yak",
+      position: "Jr Fullstack Developer",
+      duration: "10/23 - 12/24",
+      description: "Contributed to the development of a pedagogical tool for medical training. Increased model accuracy from 95 to 98% on 21 distinct Anyscale and OpenAI fine-tuned chatbots."
+    },
+    {
+      organization: "Ubiikki Oy",
+      position: "Frontend Developer Intern",
+      duration: "11/16 - 07/17",
+      description: "Collaborated as a core developer in the creation of interactive HTML5 games for educational purposes, enhancing student engagement and learning outcomes."
+    }
+  ],
   projects: [
     {
+      title: "NepalTrex.com",
+      description:
+        "Trekking and airBnB type stay and guide booking portal for Nepal.",
+      tools:
+        "nextjs, zustand, postgres, codex",
+      imageUrl: "nepaltrex",
+      gitRepo: "",
+      demo: "",
+      url: "https://nepaltrex.com/"
+    },
+    {
+      title: "Freesume.eu",
+      description:
+        "A drag-and-drop résumé builder that extracts and reuses information from existing résumés with Docling and Ollama.",
+      tools:
+        "Next.js, Docling, Ollama, Qwen 3.5 3B, Zustand, Codex",
+      imageUrl: "freesume",
+      gitRepo: "",
+      demo: "",
+      url: "https://freesume.eu/"
+    },{
       title: "JobdLink",
       description:
         "Developed a job application tracking platform designed to help jobseekers manage and monitor their job application journey.",
@@ -118,6 +159,6 @@ export const data = {
     { name: "Nepali", prof: "Mother-tongue" },
     { name: "English", prof: "Fluent" },
     { name: "Hindi", prof: "Excellent" },
-    { name: "Finnish", prof: "Learning" }
+    { name: "Finnish", prof: "Intermediate" }
   ]
 };

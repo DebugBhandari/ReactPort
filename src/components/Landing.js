@@ -1,81 +1,84 @@
 import React, { useContext } from "react";
 import PP from "../assets/logoimg.png";
-import Ecom from "../assets/port-assets/ecom.gif";
-import Vacay from "../assets/port-assets/vacay.gif";
-import JobdLink from "../assets/port-assets/jobdlink.gif";
-import NgPort from "../assets/port-assets/ngport.gif";
 import { JsonContext } from "../App";
-import { motion } from "framer-motion";
-import { InView } from "react-intersection-observer";
 import "./index.css";
+
+const projectInitials = (title) =>
+  title
+    .split(/\s|\.|-/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
 
 export const Landing = () => {
   const data = useContext(JsonContext);
 
   return (
-    <div className="landing" id="landing">
-      <div className="deskMain">
-        <div className="introSide">
-          <img src={PP} className="pp" alt="Profile" />
-          <h2 className="header1">Deepak Bhandari</h2>
-          <div className="myDesc">
-            <p className="introp">
-              Enthusiastic Full Stack Web Dev <br />
-              AWS Certified Cloud Practitioner
-              <br />
-              bhandarideepakdev@gmail.com
-              <br />
-              Nepali/Helsinki/English
-            </p>
-            <a href="#contact">
-              <button className="button1">Let's Collaborate</button>
-            </a>
+    <section className="landing" id="landing">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow">Full-stack software engineer · Helsinki, Finland</p>
+          <h1>Building dependable products for people and businesses.</h1>
+          <p className="hero-summary">
+            I design and deliver thoughtful web experiences across the stack—from
+            polished React interfaces to resilient backend services and cloud infrastructure.
+          </p>
+          <div className="hero-actions">
+            <a className="primary-action" href="#projects">View selected work</a>
+            <a className="secondary-action" href={`mailto:${data.email}`}>Get in touch</a>
           </div>
+          <ul className="hero-details" aria-label="Professional details">
+            <li><strong>Based in</strong>{data.city}, {data.country}</li>
+            <li><strong>Originally from</strong>{data.from}</li>
+            <li><strong>Email</strong><a href={`mailto:${data.email}`}>{data.email}</a></li>
+          </ul>
         </div>
-        <div className="projSide">
-          <div className="demoTxt">
-            <p className="header3_bright">Projects</p>
+        <aside className="hero-profile">
+          <div className="profile-image-wrap">
+            <img src={PP} alt={`Portrait of ${data.name}`} className="pp" />
           </div>
-          <div className="boxes">
-            {data.projects.map((proj, index) => (
-              <InView threshold={1} key={index}>
-                {({ inView, ref }) => (
-                  <div
-                    ref={ref}
-                    className={`box ${inView ? "fade-in" : "hidden"}`}
-                    onClick={() =>
-                      window.open(proj.url ? proj.url : proj.gitRepo, "_blank")
-                    }
-                  >
-                    <div className="showbox">
-                      <img
-                        src={
-                          proj.imageUrl === "ecom"
-                            ? Ecom
-                            : proj.imageUrl === "vacay"
-                            ? Vacay
-                            : proj.imageUrl === "ngport"
-                            ? NgPort
-                            : JobdLink
-                        }
-                        alt="Project"
-                        className="projimg"
-                      />
-                    </div>
-                    <div className="hidbox">
-                      <p className="header3_bright">{proj.title}</p>
-                      <p id="projDesc">
-                        {proj.description}
-                        {proj.tools}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </InView>
-            ))}
-          </div>
-        </div>
+          <p className="profile-label">{data.name}</p>
+          <p className="profile-role">Associate Software Engineer</p>
+          <div className="profile-availability"><span /> Open to meaningful collaboration</div>
+        </aside>
       </div>
-    </div>
+
+      <section className="projects-section" id="projects" aria-labelledby="projects-heading">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2 id="projects-heading">Projects that turn ideas into useful tools.</h2>
+          </div>
+          <p>Explore a selection of product, platform, and learning projects.</p>
+        </div>
+        <div className="project-grid">
+          {data.projects.map((project) => {
+            const destination = project.url || project.demo || project.gitRepo;
+            const technologies = project.tools.split(",").map((tool) => tool.trim());
+
+            return (
+              <article className="project-card" key={project.title}>
+                <div className="project-mark" aria-hidden="true">{projectInitials(project.title)}</div>
+                <div className="project-content">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul className="technology-list">
+                    {technologies.slice(0, 4).map((technology) => (
+                      <li key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                </div>
+                {destination && (
+                  <a href={destination} target="_blank" rel="noreferrer" className="project-link">
+                    Visit project <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </section>
   );
 };

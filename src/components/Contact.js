@@ -1,12 +1,9 @@
-import React, { useContext, useState } from "react";
-import { JsonContext } from "../App";
+import React, { useState } from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icon } from "@fortawesome/fontawesome-svg-core/import.macro";
 
 export const Contact = () => {
-  const data = useContext(JsonContext);
-
   const [serverState, setServerState] = useState({
     submitting: false,
     status: null

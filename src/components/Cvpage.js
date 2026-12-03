@@ -1,90 +1,71 @@
 import React, { useContext } from "react";
 import { JsonContext } from "../App";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { icon } from "@fortawesome/fontawesome-svg-core/import.macro";
-import { InView } from "react-intersection-observer";
-import "./index.css"; // Ensure animations and CSS styles are defined here
+import "./index.css";
+
+const skillLabels = ["Frontend", "Backend & cloud", "Data", "Tools & platforms"];
 
 export const Cvpage = () => {
   const data = useContext(JsonContext);
 
   return (
-    <div className="cvPage" id="cvPage">
-      <div className="introdiv"> </div>
-
-      <div className="typewriter">
-        <p>{data.name}, Metropolia UAS,</p>
-        <p>{data.education[1].title} Web/UX Dev 🇳🇵🇫🇮</p>
-        <p>BhandariDeepakDev@gmail.com</p>
+    <section className="cvPage" id="cvPage">
+      <div className="section-heading experience-heading">
+        <div>
+          <p className="eyebrow">Background</p>
+          <h2>Experience grounded in product delivery.</h2>
+        </div>
+        <a className="secondary-action" href="https://drive.google.com/file/d/1j_Q1ZideI58NwoyF_0wBmX0vTkVJ-hJn/view?usp=sharing" target="_blank" rel="noreferrer">
+          Download résumé <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
-      <div className="cv-row">
-        <button className="button1 button2">
-          <a
-            href="https://drive.google.com/file/d/1j_Q1ZideI58NwoyF_0wBmX0vTkVJ-hJn/view?usp=sharing"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Resume
-          </a>
-        </button>
-        <button className="button1 button2">
-          <a
-            href="https://www.credly.com/badges/8b97c288-ebb2-4dcf-87a6-724daa2717b9/linked_in"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <FontAwesomeIcon
-              className="faIcon2"
-              icon={icon({ name: "aws", style: "brands" })}
-            />
-          </a>
-        </button>
-      </div>
+      <div className="resume-layout">
+        <section className="experience-section" aria-labelledby="experience-heading">
+          <h3 id="experience-heading">Experience</h3>
+          <div className="timeline">
+            {data.experience.map((role) => (
+              <article className="timeline-item" key={`${role.organization}-${role.duration}`}>
+                <p className="timeline-date">{role.duration}</p>
+                <div>
+                  <h4>{role.position}</h4>
+                  <p className="timeline-company">{role.organization}</p>
+                  <p>{role.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      {/* Skills Section with Individual Skills Animation */}
-      <div className="cvsec">
-        <h2 className="header2">Skills:</h2>
-        {data.skills.map((category, index) => (
-          <InView key={index} threshold={1}>
-            {({ inView, ref }) => (
-              <div
-                ref={ref}
-                className={`schools ${inView ? "fade-in" : "hidden"}`}
-              >
-                <h4 className="header3">
-                  {["Frontend", "Backend", "Databases", "Others"][index]}
-                </h4>
-                <p>{category.join(", ")}</p>
+        <aside className="resume-sidebar">
+          <section className="resume-panel">
+            <h3>Core skills</h3>
+            {data.skills.map((category, index) => (
+              <div className="skill-group" key={skillLabels[index]}>
+                <h4>{skillLabels[index]}</h4>
+                <div className="skill-tags">
+                  {category.map((skill) => <span key={skill}>{skill}</span>)}
+                </div>
               </div>
-            )}
-          </InView>
-        ))}
+            ))}
+          </section>
+          <section className="resume-panel">
+            <h3>Education</h3>
+            {data.education.map((school) => (
+              <article className="education-item" key={`${school.organization}-${school.graduation}`}>
+                <h4>{school.organization}</h4>
+                <p>{school.title}</p>
+                <small>{school.address} · {school.graduation}</small>
+              </article>
+            ))}
+          </section>
+          <section className="resume-panel languages-panel">
+            <h3>Languages</h3>
+            {data.languages.map((language) => (
+              <p key={language.name}><strong>{language.name}</strong><span>{language.prof}</span></p>
+            ))}
+          </section>
+        </aside>
       </div>
-
-      {/* Education Section with Individual School Animation */}
-      <div className="cvsec">
-        <h2 className="header2">Education:</h2>
-        {data.education.map((school) => (
-          <InView key={school.title} threshold={1}>
-            {({ inView, ref }) => (
-              <div
-                ref={ref}
-                className={`schools ${inView ? "fade-in" : "hidden"}`}
-              >
-                <h4 className="header3">{school.organization}</h4>
-                <p>
-                  {school.title +
-                    " " +
-                    school.address +
-                    " " +
-                    school.graduation}
-                </p>
-              </div>
-            )}
-          </InView>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 };
