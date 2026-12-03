@@ -6,8 +6,7 @@ import { data } from "./assets/data.js";
 import { Landing } from "./components/Landing";
 import { Cvpage } from "./components/Cvpage";
 import { Contact } from "./components/Contact";
-import Pomodoro from "./components/Pomodoro";
-import TodoList from "./components/TodoList";
+import { BackgroundTicTacToe } from "./components/BackgroundTicTacToe";
 
 export const JsonContext = React.createContext({});
 
@@ -45,15 +44,12 @@ function App() {
   return (
     <div className="App" ref={appRef}>
       <div className="cursor-blob" aria-hidden="true" />
-      <div className="ambient-orb ambient-orb-one" aria-hidden="true" />
-      <div className="ambient-orb ambient-orb-two" aria-hidden="true" />
+      <BackgroundTicTacToe />
       <JsonContext.Provider value={data}>
         <NavBar />
         <main className="app-body">
           <Landing />
           <Cvpage />
-          <Pomodoro />
-          <TodoList />
           <Contact />
         </main>
         <Footer />
