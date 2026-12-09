@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icon } from "@fortawesome/fontawesome-svg-core/import.macro";
+
+const phoneIcon = icon({ name: "phone", style: "solid" });
+const copiedIcon = icon({ name: "check", style: "solid" });
 
 export const Contact = () => {
   const email = "bhandarideepakdev@gmail.com";
@@ -10,16 +13,23 @@ export const Contact = () => {
     submitting: false,
     status: null
   });
-  const [copyStatus, setCopyStatus] = useState("");
+  const [isPhoneCopied, setIsPhoneCopied] = useState(false);
 
   const copyPhoneNumber = async () => {
     try {
       await navigator.clipboard.writeText(phoneNumber);
-      setCopyStatus("Phone number copied");
+      setIsPhoneCopied(true);
     } catch {
-      setCopyStatus("Copy unavailable — use +358 45 195 2666");
+      setIsPhoneCopied(false);
     }
   };
+
+  useEffect(() => {
+    if (!isPhoneCopied) return undefined;
+
+    const resetCopyState = window.setTimeout(() => setIsPhoneCopied(false), 1800);
+    return () => window.clearTimeout(resetCopyState);
+  }, [isPhoneCopied]);
 
   const handleServerResponse = (ok, msg, form) => {
     setServerState({
@@ -99,12 +109,12 @@ export const Contact = () => {
             className="social-icon-button"
             type="button"
             onClick={copyPhoneNumber}
-            aria-label={`Copy phone number ${phoneNumber}`}
-            title="Copy phone number"
+            aria-label={isPhoneCopied ? "Copied" : "Copy phone number"}
+            title={isPhoneCopied ? "Copied" : "Copy phone number"}
           >
             <FontAwesomeIcon
               className="faIcon"
-              icon={icon({ name: "phone", style: "solid" })}
+              icon={isPhoneCopied ? copiedIcon : phoneIcon}
             />
           </button>
 
@@ -115,9 +125,9 @@ export const Contact = () => {
             />
           </a>
         </div>
-        <p className="contact-copy-feedback" role="status" aria-live="polite">
-          {copyStatus || "Phone: +358 45 195 2666"}
-        </p>
+        <span className="sr-only" role="status" aria-live="polite">
+          {isPhoneCopied ? "Copied" : ""}
+        </span>
       </div>
     </div>
   );
