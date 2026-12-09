@@ -112,8 +112,8 @@ export const data = {
       tools: "nextjs, zustand, postgres, codex",
       imageUrl: "nepaltrex",
       gitRepo: "",
-      demo: "",
-      url: "https://nepaltrex.com/",
+      demo: "https://nepaltrex.com/",
+      url: "https://github.com/DebugBhandari/nepalTrex",
     },
     {
       title: "Freesume.eu",
@@ -122,8 +122,8 @@ export const data = {
       tools: "Next.js, Docling, Ollama, Qwen 3.5 3B, Zustand, Codex",
       imageUrl: "freesume",
       gitRepo: "",
-      demo: "",
-      url: "https://freesume.eu/",
+      demo: "https://freesume.eu/",
+      url: "https://github.com/DebugBhandari/DragAndDropResume",
     },
     {
       title: "JobdLink",
@@ -134,7 +134,7 @@ export const data = {
       imageUrl: "jobdlink",
       gitRepo: "",
       demo: "",
-      url: "https://jobd.link/",
+      url: "https://github.com/DebugBhandari/JobdLink",
     },
     {
       title: "Full-stack E-commerce store",
@@ -142,7 +142,7 @@ export const data = {
         "Built as asessment as well as to accompany my younger brothers online clothing store idea.",
       tools:
         "Typescript, React, Express, REST, Axios, Redux, Saga,  Jest, Docker, Oauth",
-      demo: "https://hub.docker.com/repository/docker/deepakbhandaridev/boujie-apparels",
+      demo: "",
       imageUrl: "ecom",
       gitRepo: "https://github.com/DebugBhandari/EcommerceFullstack",
     },

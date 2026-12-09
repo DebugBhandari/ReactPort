@@ -56,8 +56,8 @@ export const Landing = () => {
         </div>
         <div className="project-grid">
           {data.projects.map((project) => {
-            const destination = project.url || project.demo || project.gitRepo;
             const technologies = project.tools.split(",").map((tool) => tool.trim());
+            const codeUrl = project.url || project.gitRepo;
 
             return (
               <article className="project-card" key={project.title}>
@@ -71,10 +71,19 @@ export const Landing = () => {
                     ))}
                   </ul>
                 </div>
-                {destination && (
-                  <a href={destination} target="_blank" rel="noreferrer" className="project-link">
-                    Visit project <span aria-hidden="true">↗</span>
-                  </a>
+                {(project.demo || codeUrl) && (
+                  <div className="project-links">
+                    {project.demo && (
+                      <a href={project.demo} target="_blank" rel="noreferrer" className="project-link">
+                        Live Project <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    {codeUrl && (
+                      <a href={codeUrl} target="_blank" rel="noreferrer" className="project-link">
+                        View Code <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
                 )}
               </article>
             );
