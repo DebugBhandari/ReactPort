@@ -4,10 +4,23 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { icon } from "@fortawesome/fontawesome-svg-core/import.macro";
 
 export const Contact = () => {
+  const email = "bhandarideepakdev@gmail.com";
+  const phoneNumber = "+358451952666";
   const [serverState, setServerState] = useState({
     submitting: false,
     status: null
   });
+  const [copyStatus, setCopyStatus] = useState("");
+
+  const copyPhoneNumber = async () => {
+    try {
+      await navigator.clipboard.writeText(phoneNumber);
+      setCopyStatus("Phone number copied");
+    } catch {
+      setCopyStatus("Copy unavailable — use +358 45 195 2666");
+    }
+  };
+
   const handleServerResponse = (ok, msg, form) => {
     setServerState({
       submitting: false,
@@ -76,19 +89,24 @@ export const Contact = () => {
               icon={icon({ name: "linkedin", style: "brands" })}
             />
           </a>
-          <a href="https://blog.debugbhandari.link/">
+          <a href={`mailto:${email}`} aria-label={`Email ${email}`} title={`Email ${email}`}>
             <FontAwesomeIcon
               className="faIcon"
-              icon={icon({ name: "blogger", style: "brands" })}
+              icon={icon({ name: "envelope", style: "solid" })}
             />
           </a>
-
-          <a href="https://www.instagram.com/deepbh1/">
+          <button
+            className="social-icon-button"
+            type="button"
+            onClick={copyPhoneNumber}
+            aria-label={`Copy phone number ${phoneNumber}`}
+            title="Copy phone number"
+          >
             <FontAwesomeIcon
               className="faIcon"
-              icon={icon({ name: "instagram", style: "brands" })}
+              icon={icon({ name: "phone", style: "solid" })}
             />
-          </a>
+          </button>
 
           <a href="https://github.com/DebugBhandari">
             <FontAwesomeIcon
@@ -97,6 +115,9 @@ export const Contact = () => {
             />
           </a>
         </div>
+        <p className="contact-copy-feedback" role="status" aria-live="polite">
+          {copyStatus || "Phone: +358 45 195 2666"}
+        </p>
       </div>
     </div>
   );
